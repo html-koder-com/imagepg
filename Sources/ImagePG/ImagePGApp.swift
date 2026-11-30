@@ -559,6 +559,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     /// Building the window can spin the run loop; files that arrive meanwhile wait for launch to finish.
     private var didFinishLaunching = false
     private var settingsController: SettingsWindowController?
+    private var batchConversionController: BatchConversionWindow?
     private var relaunchOnQuit = false
     static let repositoryURL = URL(string: "https://github.com/html-koder-com/imagepg")!
 
@@ -576,6 +577,11 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
             guard let self, self.window.isKeyWindow, !(self.window.firstResponder is NSTextView),
                   event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty else { return event }
             switch event.keyCode {
+            case 53:
+                guard NSApp.modalWindow == nil, self.window.attachedSheet == nil,
+                      !self.canvas.isCropping, !self.canvas.isPickingColor else { return event }
+                if !event.isARepeat { NSApp.terminate(nil) }
+                return nil
             case 123: self.previousImage(nil); return nil
             case 124: self.nextImage(nil); return nil
             default: break
@@ -688,6 +694,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         NSApp.activate(ignoringOtherApps: true)
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if batchConversionController?.isConverting == true { return .terminateCancel }
         guard !isProcessing else { showError(L("Please wait until the image edit finishes.")); return .terminateCancel }
         return confirmDiscardOrSave() ? .terminateNow : .terminateCancel
     }
@@ -704,6 +711,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         sender.reply(toOpenOrPrint: .success)
     }
     func windowShouldClose(_ sender: NSWindow) -> Bool {
+        if batchConversionController?.isConverting == true { return false }
         guard !isProcessing else { showError(L("Please wait until the image edit finishes.")); return false }
         guard confirmDiscardOrSave() else { return false }
         // Closing the last window also terminates the app; avoid asking twice after Discard.
@@ -1187,6 +1195,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         menu(file, L("Save"), #selector(save(_:)), "s")
         let saveAs = menu(file, L("Save As…"), #selector(saveAs(_:)), "S")
         saveAs.keyEquivalentModifierMask = [.command, .shift]
+        menu(file, L("Batch Convert Images…"), #selector(batchConvert(_:)), "")
         file.addItem(.separator())
         menu(file, L("Print…"), #selector(printImage(_:)), "p")
         let controlPrint = menu(file, L("Print…"), #selector(printImage(_:)), "p")
@@ -1236,7 +1245,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { toolbarDefaultItemIdentifiers(toolbar) }
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
         [.init("navigation"), .flexibleSpace, .init("rotate"), .init("transform"), .init("modes"),
-         .flexibleSpace, .init("zoomLabel"), .init("zoom"), .init("open"), .init("save")]
+         .flexibleSpace, .init("zoomLabel"), .init("zoom"), .init("open"), .init("batchConvert"), .init("save")]
     }
 
     private func makeItem(_ name: String, _ label: String, _ symbol: String, _ action: Selector,
@@ -1309,6 +1318,10 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
                 makeItem("actual", L("Actual size — 100 % (⌘1)"), "1.magnifyingglass", #selector(actualSize(_:)))])
         case "open":
             return makeItem("open", L("Open (⌘O)"), "folder", #selector(openDialog(_:)))
+        case "batchConvert":
+            let item = makeItem("batchConvert", L("Batch Convert Images"), "photo.stack", #selector(batchConvert(_:)))
+            item.visibilityPriority = .high
+            return item
         case "save":
             let item = makeItem("save", L("Save (⌘S)"), "square.and.arrow.down", #selector(save(_:)))
             if #available(macOS 26.0, *) {
@@ -1331,6 +1344,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
         let name = item.itemIdentifier.rawValue
         if name == "open" { return !isProcessing }
+        if name == "batchConvert" { return canStartBatchConversion }
         if name == "previous" || name == "next" {
             return folderImages.count > 1 && !isProcessing && !canvas.isCropping
         }
@@ -1402,6 +1416,22 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
 
     private func commitCurrentEditing() {
         if window.firstResponder is NSTextView { window.makeFirstResponder(canvas) }
+    }
+
+    private var canStartBatchConversion: Bool {
+        !isProcessing && batchConversionController == nil
+    }
+
+    @objc private func batchConvert(_ sender: Any?) {
+        guard canStartBatchConversion, window.attachedSheet == nil else { return }
+        let controller = BatchConversionWindow()
+        guard let sheet = controller.window else { return }
+        batchConversionController = controller
+        updateUI()
+        window.beginSheet(sheet) { [weak self] _ in
+            self?.batchConversionController = nil
+            self?.updateUI()
+        }
     }
 
     @objc private func openDialog(_ sender: Any?) {
@@ -1608,6 +1638,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     @objc private func save(_ sender: Any?) { _ = saveCurrent() }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(batchConvert(_:)) { return canStartBatchConversion && window.attachedSheet == nil }
         if menuItem.action == #selector(toggleCrop(_:)) {
             menuItem.state = canvas.isCropping ? .on : .off
             return image != nil && !isProcessing

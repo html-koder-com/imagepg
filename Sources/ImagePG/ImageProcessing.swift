@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 enum ImageProcessing {
     static let readableExtensions: Set<String> = ["jpg", "jpeg", "png", "tif", "tiff", "heic", "webp", "avif", "bmp", "gif"]
-    static let writableExtensions = ["jpg", "jpeg", "png", "tiff", "heic", "webp", "avif", "bmp", "gif"]
+    static let writableExtensions = ["jpg", "png", "tiff", "heic", "webp", "avif", "bmp", "gif"]
     private static let identifiers: [String: String] = [
         "jpg": "public.jpeg", "jpeg": "public.jpeg", "png": "public.png",
         "tif": "public.tiff", "tiff": "public.tiff", "webp": "org.webmproject.webp",

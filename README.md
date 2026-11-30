@@ -35,6 +35,7 @@ ImagePG is a free, open-source **Mac app** written in Swift with AppKit. It has 
 - **Editing:** rotate by 90° or by any angle, resize the image, change the canvas size, and crop with a rule-of-thirds overlay and a live pixel readout.
 - **Annotations:** pen, line with configurable arrow heads, ellipse, rectangle and text. A contextual inspector shows only the settings of the active tool. It includes a colour palette and an eyedropper that samples the original pixels, which is handy for covering parts of a photo with the surrounding colour.
 - **Formats:** everything ImageIO can read, including HEIC, WebP and AVIF where macOS supports them. *Save As* lets you pick the format, compression quality and background for transparency.
+- **Batch conversion:** choose **File → Batch Convert Images…** or the stacked-photo icon in the toolbar. Select a source folder, one or more input formats and a target format. ImagePG writes copies to the **Converted** subfolder by default and skips existing output files. For multi-frame images, it converts the first frame.
 - **Printing:** the system print dialog with a live preview, fit/fill/custom scale (0.1–1000 %) and PDF export.
 - **Update check:** at launch ImagePG asks GitHub whether a newer release exists and, if so, offers a link to it (*View on GitHub*, *Later*, *Skip This Version*). You can also run *ImagePG → Check for Updates…* or turn the automatic check off in Settings.
 - **Safe by default:** unsaved changes are never lost silently. You are asked to save, discard or cancel.
@@ -79,6 +80,7 @@ To open images with ImagePG by default, choose *Get Info* on an image in Finder,
 | Action | Shortcut |
 | --- | --- |
 | Settings | ⌘, |
+| Quit ImagePG | ⌘Q or Esc in the main window outside crop and eyedropper modes |
 | Open / paste image | ⌘O / ⌘V |
 | Save / Save As | ⌘S / ⇧⌘S |
 | Previous / next image in folder | ← / → |

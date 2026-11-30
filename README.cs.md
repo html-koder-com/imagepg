@@ -28,6 +28,10 @@ Systémová ikona je v `Resources/ImagePG.icns`. Její zdrojový obrázek a vše
 | Přizpůsobit oknu | ⌘0 |
 | Skutečná velikost (100 %) | ⌘1 |
 
+## Hromadný převod obrázků
+
+Otevřete **Soubor → Hromadný převod obrázků…** nebo klikněte na ikonu překrytých fotografií v liště. Zvolte zdrojovou složku, zaškrtněte jeden či více vstupních formátů a vyberte cílový formát. Výchozí výstup je podsložka **Převedené**. Pokud výstupní soubor stejného názvu už existuje, aplikace ho přeskočí. U vícesnímkových obrázků převede první snímek.
+
 ## Tisk
 
 Pomocí **Ctrl+P**, **⌘P** nebo **Soubor → Tisk…** otevřete systémový tiskový dialog s živým náhledem. Lze vybrat tiskárnu, velikost papíru a orientaci na výšku či na šířku. V části **Velikost obrázku** zvolíte přizpůsobení stránce bez ořezu, vyplnění stránky s ořezem nebo vlastní měřítko **0,1–1000 %**. Náhled se aktualizuje i během psaní procent; desetinnou část lze zadat čárkou i tečkou. Při 100 % odpovídá jeden pixel jednomu tiskovému bodu (72 dpi).

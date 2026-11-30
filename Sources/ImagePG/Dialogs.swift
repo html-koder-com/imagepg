@@ -158,7 +158,8 @@ enum EditorDialogs {
         panel.directoryURL = defaultURL?.deletingLastPathComponent()
         panel.canCreateDirectories = true
         let suggestedType = defaultURL?.pathExtension.lowercased() ?? "png"
-        let initialType = available.contains(suggestedType) ? suggestedType : available[0]
+        let suggestedFormat = suggestedType == "jpeg" ? "jpg" : suggestedType
+        let initialType = available.contains(suggestedFormat) ? suggestedFormat : available[0]
         panel.nameFieldStringValue = (defaultURL?.deletingPathExtension().lastPathComponent ?? L("Image")) + "." + initialType
         panel.allowedContentTypes = [ImageProcessing.type(for: initialType)!]
         let view = NSView(frame: NSRect(x: 0, y: 0, width: 420, height: 112))
