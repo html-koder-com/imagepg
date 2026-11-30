@@ -61,6 +61,7 @@ enum EditorDialogs {
         }
         [widthField, heightField, percentField].forEach { $0.delegate = sync }
         alert.accessoryView = view
+        alert.window.initialFirstResponder = widthField
         guard alert.runModal() == .alertFirstButtonReturn,
               let newWidth = Int(widthField.stringValue), let newHeight = Int(heightField.stringValue),
               newWidth > 0, newHeight > 0 else { return nil }
@@ -97,6 +98,7 @@ enum EditorDialogs {
         view.addSubview(label(L("Background color"), frame: NSRect(x: 0, y: 9, width: 160, height: 20)))
         view.addSubview(colorWell)
         alert.accessoryView = view
+        alert.window.initialFirstResponder = widthField
         guard alert.runModal() == .alertFirstButtonReturn,
               let newWidth = Int(widthField.stringValue), let newHeight = Int(heightField.stringValue),
               newWidth > 0, newHeight > 0 else { return nil }
@@ -145,6 +147,7 @@ enum EditorDialogs {
         view.addSubview(slider); view.addSubview(valueField)
         view.addSubview(label("°", frame: NSRect(x: 390, y: 39, width: 20, height: 20)))
         alert.accessoryView = view
+        alert.window.initialFirstResponder = valueField
         guard alert.runModal() == .alertFirstButtonReturn,
               let result = Double(valueField.stringValue.replacingOccurrences(of: ",", with: ".")),
               result.isFinite, abs(result) <= 3600 else { return nil }
