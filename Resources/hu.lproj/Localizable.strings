@@ -210,3 +210,33 @@
 "The output folder could not be prepared." = "A kimeneti mappa nem készíthető elő.";
 "Show in Finder" = "Megjelenítés a Finderben";
 "Close" = "Bezárás";
+
+/* TinyPNG */
+"API key" = "API-kulcs";
+"Check your TinyPNG API key." = "Ellenőrizze a TinyPNG API-kulcsát.";
+"Choose files…" = "Fájlok kiválasztása…";
+"Clear selection" = "Kijelölés törlése";
+"Drop images here" = "Húzza ide a képeket";
+"File changed during optimization" = "A fájl optimalizálás közben megváltozott";
+"Forget key" = "Kulcs törlése";
+"Get API key" = "API-kulcs kérése";
+"Import from tinypngapp…" = "Importálás a tinypngappból…";
+"Invalid or unsupported image." = "Érvénytelen vagy nem támogatott kép.";
+"Invalid response from TinyPNG." = "Érvénytelen TinyPNG-válasz.";
+"Keychain is unavailable." = "A kulcskarika nem érhető el.";
+"No size reduction" = "A méret nem csökkent";
+"Optimization canceled." = "Az optimalizálás megszakítva.";
+"Optimize (%d)" = "Optimalizálás (%d)";
+"Optimize with TinyPNG…" = "Optimalizálás a TinyPNG-vel…";
+"Optimized: %d" = "Optimalizálva: %d";
+"Optimizing… %d of %d" = "Optimalizálás… %d / %d";
+"Replace originals (%d)?" = "Felülírja az eredetiket (%d)?";
+"Replace originals" = "Eredetik felülírása";
+"Save your edits before optimizing this image." = "Optimalizálás előtt mentse a módosításokat.";
+"Select the Settings file from tinypngapp." = "Válassza ki a tinypngapp Settings fájlját.";
+"Selected: %d" = "Kijelölve: %d";
+"Space saved: %@" = "Megtakarítás: %@";
+"TinyPNG API key" = "TinyPNG API-kulcs";
+"TinyPNG error (HTTP %d)." = "TinyPNG-hiba (HTTP %d).";
+"TinyPNG limit reached. Try again later or check your plan." = "Elérte a TinyPNG korlátját. Próbálja később, vagy ellenőrizze a csomagját.";
+"TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain." = "A fájlokat a TinyPNG kapja meg. A kisebb képek mentés nélkül felülírják az eredetit. Az ellenőrzött API-kulcs a kulcskarikára kerül.";

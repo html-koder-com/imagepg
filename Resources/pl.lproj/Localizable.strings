@@ -210,3 +210,33 @@
 "The output folder could not be prepared." = "Nie udało się przygotować folderu wyjściowego.";
 "Show in Finder" = "Pokaż w Finderze";
 "Close" = "Zamknij";
+
+/* TinyPNG */
+"API key" = "Klucz API";
+"Check your TinyPNG API key." = "Sprawdź klucz API TinyPNG.";
+"Choose files…" = "Wybierz pliki…";
+"Clear selection" = "Wyczyść wybór";
+"Drop images here" = "Przeciągnij tu obrazy";
+"File changed during optimization" = "Plik zmieniono podczas optymalizacji";
+"Forget key" = "Usuń klucz";
+"Get API key" = "Uzyskaj klucz API";
+"Import from tinypngapp…" = "Importuj z tinypngapp…";
+"Invalid or unsupported image." = "Nieprawidłowy lub nieobsługiwany obraz.";
+"Invalid response from TinyPNG." = "Nieprawidłowa odpowiedź TinyPNG.";
+"Keychain is unavailable." = "Pęk kluczy jest niedostępny.";
+"No size reduction" = "Rozmiar nie zmalał";
+"Optimization canceled." = "Anulowano optymalizację.";
+"Optimize (%d)" = "Optymalizuj (%d)";
+"Optimize with TinyPNG…" = "Optymalizuj przez TinyPNG…";
+"Optimized: %d" = "Zoptymalizowano: %d";
+"Optimizing… %d of %d" = "Optymalizacja… %d z %d";
+"Replace originals (%d)?" = "Zastąpić oryginały (%d)?";
+"Replace originals" = "Zastąp oryginały";
+"Save your edits before optimizing this image." = "Zapisz zmiany przed optymalizacją obrazu.";
+"Select the Settings file from tinypngapp." = "Wybierz plik Settings aplikacji tinypngapp.";
+"Selected: %d" = "Wybrano: %d";
+"Space saved: %@" = "Oszczędność: %@";
+"TinyPNG API key" = "Klucz API TinyPNG";
+"TinyPNG error (HTTP %d)." = "Błąd TinyPNG (HTTP %d).";
+"TinyPNG limit reached. Try again later or check your plan." = "Osiągnięto limit TinyPNG. Spróbuj później lub sprawdź plan.";
+"TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain." = "Pliki zostaną wysłane do TinyPNG. Mniejsze wyniki zastąpią oryginały bez kopii zapasowej. Zweryfikowany klucz API trafi do pęku kluczy.";

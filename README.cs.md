@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Rychlý nativní prohlížeč a editor obrázků pro macOS 14 a novější. Rozhraní je v angličtině, češtině, slovenštině, němčině, francouzštině, polštině a maďarštině a řídí se jazykem systému; jiný jazyk vyberete v **ImagePG → Nastavení… (⌘,)**. Po změně aplikace nabídne restart. Při spuštění ImagePG zkontroluje na GitHubu, zda nevyšla novější verze, a případně nabídne odkaz na ni; kontrolu lze vypnout v Nastavení nebo spustit ručně přes **ImagePG → Zkontrolovat aktualizace…**. Jediný síťový požadavek aplikace míří na veřejné API GitHubu. Po otevření zobrazí nejprve menší náhled, plné rozlišení načte na pozadí a připraví náhledy sousedních souborů ve složce.
+Rychlý nativní prohlížeč a editor obrázků pro macOS 14 a novější. Rozhraní je v angličtině, češtině, slovenštině, němčině, francouzštině, polštině a maďarštině a řídí se jazykem systému; jiný jazyk vyberete v **ImagePG → Nastavení… (⌘,)**. Po změně aplikace nabídne restart. Při spuštění ImagePG zkontroluje na GitHubu, zda nevyšla novější verze, a případně nabídne odkaz na ni; kontrolu lze vypnout v Nastavení nebo spustit ručně přes **ImagePG → Zkontrolovat aktualizace…**. Kromě kontroly aktualizací na GitHubu využívá síť jen volitelná optimalizace přes TinyPNG. Po otevření zobrazí nejprve menší náhled, plné rozlišení načte na pozadí a připraví náhledy sousedních souborů ve složce.
 
 ## Sestavení a spuštění
 
@@ -31,6 +31,14 @@ Systémová ikona je v `Resources/ImagePG.icns`. Její zdrojový obrázek a vše
 ## Hromadný převod obrázků
 
 Otevřete **Soubor → Hromadný převod obrázků…** nebo klikněte na ikonu překrytých fotografií v liště. Zvolte zdrojovou složku, zaškrtněte jeden či více vstupních formátů a vyberte cílový formát. Výchozí výstup je podsložka **Převedené**. Pokud výstupní soubor stejného názvu už existuje, aplikace ho přeskočí. U vícesnímkových obrázků převede první snímek.
+
+## Optimalizace přes TinyPNG
+
+Klikněte na **Optimalizovat přes TinyPNG…** v horním panelu nebo zvolte stejnou položku v nabídce **Soubor**. Soubory vyberte nebo je přetáhněte na orámovanou plochu. Přetažením více souborů do hlavního okna otevřete přímo optimalizaci. Samostatný obrázek se v hlavním okně otevře v editoru.
+
+Zadejte vlastní [klíč API](https://tinypng.com/developers) nebo použijte **Importovat z tinypngapp…** a vyberte soubor `Settings` původní aplikace. Po úspěšném ověření se klíč uloží do Klíčenky macOS. Tlačítko **Zapomenout klíč** ho z Klíčenky odebere.
+
+Po potvrzení se vybrané obrázky (PNG, JPEG, WebP a AVIF s jedním snímkem) odešlou službě TinyPNG. Platí limity vašeho účtu. Menší výsledky stejného formátu a rozměrů **přepíšou originály bez zálohy**. Komprese může změnit kvalitu a odstranit metadata. Zrušení zastaví zbytek dávky a nevrací již dokončené změny. Hromadný převod popsaný výše stále pracuje lokálně a vytváří kopie.
 
 ## Tisk
 

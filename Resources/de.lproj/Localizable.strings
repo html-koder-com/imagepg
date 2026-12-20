@@ -210,3 +210,33 @@
 "The output folder could not be prepared." = "Der Ausgabeordner konnte nicht vorbereitet werden.";
 "Show in Finder" = "Im Finder anzeigen";
 "Close" = "Schließen";
+
+/* TinyPNG */
+"API key" = "API-Schlüssel";
+"Check your TinyPNG API key." = "Prüfe deinen TinyPNG-API-Schlüssel.";
+"Choose files…" = "Dateien auswählen…";
+"Clear selection" = "Auswahl aufheben";
+"Drop images here" = "Bilder hier ablegen";
+"File changed during optimization" = "Datei während der Optimierung geändert";
+"Forget key" = "Schlüssel löschen";
+"Get API key" = "API-Schlüssel holen";
+"Import from tinypngapp…" = "Aus tinypngapp importieren…";
+"Invalid or unsupported image." = "Ungültiges oder nicht unterstütztes Bild.";
+"Invalid response from TinyPNG." = "Ungültige Antwort von TinyPNG.";
+"Keychain is unavailable." = "Schlüsselbund nicht verfügbar.";
+"No size reduction" = "Keine Platzersparnis";
+"Optimization canceled." = "Optimierung abgebrochen.";
+"Optimize (%d)" = "Optimieren (%d)";
+"Optimize with TinyPNG…" = "Mit TinyPNG optimieren…";
+"Optimized: %d" = "Optimiert: %d";
+"Optimizing… %d of %d" = "Optimierung… %d von %d";
+"Replace originals (%d)?" = "Originale ersetzen (%d)?";
+"Replace originals" = "Originale ersetzen";
+"Save your edits before optimizing this image." = "Speichere zuerst deine Änderungen am Bild.";
+"Select the Settings file from tinypngapp." = "Wähle die Datei Settings von tinypngapp.";
+"Selected: %d" = "Ausgewählt: %d";
+"Space saved: %@" = "Eingespart: %@";
+"TinyPNG API key" = "TinyPNG-API-Schlüssel";
+"TinyPNG error (HTTP %d)." = "TinyPNG-Fehler (HTTP %d).";
+"TinyPNG limit reached. Try again later or check your plan." = "TinyPNG-Limit erreicht. Versuche es später oder prüfe deinen Tarif.";
+"TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain." = "Die Dateien werden an TinyPNG gesendet. Kleinere Ergebnisse ersetzen die Originale ohne Sicherung. Der geprüfte API-Schlüssel wird im Schlüsselbund gespeichert.";

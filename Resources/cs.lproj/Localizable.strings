@@ -210,3 +210,33 @@
 "The output folder could not be prepared." = "Výstupní složku se nepodařilo připravit.";
 "Show in Finder" = "Zobrazit ve Finderu";
 "Close" = "Zavřít";
+
+/* TinyPNG */
+"API key" = "Klíč API";
+"Check your TinyPNG API key." = "Zkontrolujte klíč API pro TinyPNG.";
+"Choose files…" = "Vybrat soubory…";
+"Clear selection" = "Vymazat výběr";
+"Drop images here" = "Sem přetáhněte obrázky";
+"File changed during optimization" = "Soubor se během optimalizace změnil";
+"Forget key" = "Zapomenout klíč";
+"Get API key" = "Získat klíč API";
+"Import from tinypngapp…" = "Importovat z tinypngapp…";
+"Invalid or unsupported image." = "Neplatný nebo nepodporovaný obrázek.";
+"Invalid response from TinyPNG." = "TinyPNG vrátilo neplatný výsledek.";
+"Keychain is unavailable." = "Klíčenka není dostupná.";
+"No size reduction" = "Velikost se nezmenšila";
+"Optimization canceled." = "Optimalizace zrušena.";
+"Optimize (%d)" = "Optimalizovat (%d)";
+"Optimize with TinyPNG…" = "Optimalizovat přes TinyPNG…";
+"Optimized: %d" = "Optimalizováno: %d";
+"Optimizing… %d of %d" = "Optimalizuji… %d z %d";
+"Replace originals (%d)?" = "Přepsat originály (%d)?";
+"Replace originals" = "Přepsat originály";
+"Save your edits before optimizing this image." = "Před optimalizací tohoto obrázku uložte rozpracované úpravy.";
+"Select the Settings file from tinypngapp." = "Vyberte soubor Settings aplikace tinypngapp.";
+"Selected: %d" = "Vybráno: %d";
+"Space saved: %@" = "Úspora místa: %@";
+"TinyPNG API key" = "Klíč API pro TinyPNG";
+"TinyPNG error (HTTP %d)." = "Chyba TinyPNG (HTTP %d).";
+"TinyPNG limit reached. Try again later or check your plan." = "Dosažen limit TinyPNG. Zkuste to později nebo zkontrolujte tarif.";
+"TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain." = "Vybrané soubory se odešlou službě TinyPNG. Menší výsledky přepíšou originály bez zálohy. Ověřený klíč API se uloží do Klíčenky.";

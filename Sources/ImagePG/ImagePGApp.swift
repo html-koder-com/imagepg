@@ -36,7 +36,7 @@ final class ImageCanvasView: NSView {
     var fontSize: CGFloat = 32
     var annotationsChanged: (() -> Void)?
     var selectionChanged: ((Annotation?) -> Void)?
-    var openFile: ((URL) -> Void)?
+    var openFiles: (([URL]) -> Void)?
     private var dragStart: CGPoint?
     private var dragLast: CGPoint?
     private var draggingHandle: Int?
@@ -491,15 +491,18 @@ final class ImageCanvasView: NSView {
         return super.resignFirstResponder()
     }
 
+    static func droppedFiles(_ pasteboard: NSPasteboard) -> [URL] {
+        let values = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        if values.count > 1 && values.contains(where: TinyPNG.accepts) { return values }
+        return values.filter { ImageProcessing.canRead($0.pathExtension) }
+    }
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-        guard let url = NSURL(from: sender.draggingPasteboard) as URL?,
-              ImageProcessing.canRead(url.pathExtension) else { return [] }
-        return .copy
+        Self.droppedFiles(sender.draggingPasteboard).isEmpty ? [] : .copy
     }
     override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
-        guard let url = NSURL(from: sender.draggingPasteboard) as URL?,
-              ImageProcessing.canRead(url.pathExtension) else { return false }
-        openFile?(url)
+        let files = Self.droppedFiles(sender.draggingPasteboard)
+        guard !files.isEmpty, let openFiles else { return false }
+        openFiles(files)
         return true
     }
 }
@@ -555,7 +558,8 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     private let folderQueue = OperationQueue()
     private let previewCache = NSCache<NSString, NSImage>()
     private var keyMonitor: Any?
-    private var pendingOpenURL: URL?
+    private var pendingOpenURLs = [URL]()
+    private var optimizer: TinyPNGFlow?
     /// Building the window can spin the run loop; files that arrive meanwhile wait for launch to finish.
     private var didFinishLaunching = false
     private var settingsController: SettingsWindowController?
@@ -599,9 +603,9 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         if UpdateChecker.checksAtLaunch, Bundle.main.bundleURL.pathExtension == "app" {
             checkForUpdates(userInitiated: false)
         }
-        if let pendingOpenURL {
-            self.pendingOpenURL = nil
-            open(pendingOpenURL)
+        if !pendingOpenURLs.isEmpty {
+            handleFiles(pendingOpenURLs)
+            pendingOpenURLs.removeAll()
         }
     }
 
@@ -694,24 +698,45 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         NSApp.activate(ignoringOtherApps: true)
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
-        if batchConversionController?.isConverting == true { return .terminateCancel }
+        if optimizer?.busy == true || batchConversionController?.isConverting == true { return .terminateCancel }
         guard !isProcessing else { showError(L("Please wait until the image edit finishes.")); return .terminateCancel }
         return confirmDiscardOrSave() ? .terminateNow : .terminateCancel
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
-        if let first = filenames.first {
-            let url = URL(fileURLWithPath: first)
-            if !didFinishLaunching {
-                pendingOpenURL = url
-            } else {
-                open(url)
-            }
-        }
+        let urls = filenames.map { URL(fileURLWithPath: $0) }
+        if !didFinishLaunching { pendingOpenURLs.append(contentsOf: urls) }
+        else { handleFiles(urls) }
         sender.reply(toOpenOrPrint: .success)
     }
+
+    private func handleFiles(_ urls: [URL]) {
+        guard optimizer == nil, let first = urls.first else { return }
+        if urls.count > 1 && urls.contains(where: TinyPNG.accepts) { startOptimization(urls) }
+        else { open(first) }
+    }
+
+    @objc private func optimizeImages(_ sender: Any?) { startOptimization([]) }
+
+    private func startOptimization(_ urls: [URL]) {
+        guard canStartBatchConversion, window.attachedSheet == nil else { return }
+        let controller = TinyPNGFlow()
+        optimizer = controller
+        controller.begin(urls, window: window, protectedFile: isDirty ? imageURL : nil) { [weak self] replaced in
+            guard let self else { return }
+            self.optimizer = nil
+            for file in replaced { self.previewCache.removeObject(forKey: file.path as NSString) }
+            if !self.isDirty, let current = self.imageURL, replaced.contains(current) {
+                self.open(current, alreadyConfirmed: true)
+            } else {
+                self.updateUI()
+            }
+        }
+        updateUI()
+    }
+
     func windowShouldClose(_ sender: NSWindow) -> Bool {
-        if batchConversionController?.isConverting == true { return false }
+        if optimizer?.busy == true || batchConversionController?.isConverting == true { return false }
         guard !isProcessing else { showError(L("Please wait until the image edit finishes.")); return false }
         guard confirmDiscardOrSave() else { return false }
         // Closing the last window also terminates the app; avoid asking twice after Discard.
@@ -739,7 +764,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         canvas = ImageCanvasView(frame: .zero)
         canvas.translatesAutoresizingMaskIntoConstraints = false
         canvas.fitPadding = 44
-        canvas.openFile = { [weak self] url in self?.open(url) }
+        canvas.openFiles = { [weak self] urls in self?.handleFiles(urls) }
         canvas.annotationsChanged = { [weak self] in
             self?.isDirty = true
             self?.updateUI()
@@ -1196,6 +1221,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         let saveAs = menu(file, L("Save As…"), #selector(saveAs(_:)), "S")
         saveAs.keyEquivalentModifierMask = [.command, .shift]
         menu(file, L("Batch Convert Images…"), #selector(batchConvert(_:)), "")
+        menu(file, L("Optimize with TinyPNG…"), #selector(optimizeImages(_:)), "")
         file.addItem(.separator())
         menu(file, L("Print…"), #selector(printImage(_:)), "p")
         let controlPrint = menu(file, L("Print…"), #selector(printImage(_:)), "p")
@@ -1245,7 +1271,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { toolbarDefaultItemIdentifiers(toolbar) }
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
         [.init("navigation"), .flexibleSpace, .init("rotate"), .init("transform"), .init("modes"),
-         .flexibleSpace, .init("zoomLabel"), .init("zoom"), .init("open"), .init("batchConvert"), .init("save")]
+         .flexibleSpace, .init("zoomLabel"), .init("zoom"), .init("open"), .init("batchConvert"), .init("optimizeImages"), .init("save")]
     }
 
     private func makeItem(_ name: String, _ label: String, _ symbol: String, _ action: Selector,
@@ -1322,6 +1348,10 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
             let item = makeItem("batchConvert", L("Batch Convert Images"), "photo.stack", #selector(batchConvert(_:)))
             item.visibilityPriority = .high
             return item
+        case "optimizeImages":
+            let item = makeItem("optimizeImages", L("Optimize with TinyPNG…"), "arrow.down.right.and.arrow.up.left", #selector(optimizeImages(_:)))
+            item.visibilityPriority = .high
+            return item
         case "save":
             let item = makeItem("save", L("Save (⌘S)"), "square.and.arrow.down", #selector(save(_:)))
             if #available(macOS 26.0, *) {
@@ -1344,7 +1374,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     func validateToolbarItem(_ item: NSToolbarItem) -> Bool {
         let name = item.itemIdentifier.rawValue
         if name == "open" { return !isProcessing }
-        if name == "batchConvert" { return canStartBatchConversion }
+        if name == "batchConvert" || name == "optimizeImages" { return canStartBatchConversion }
         if name == "previous" || name == "next" {
             return folderImages.count > 1 && !isProcessing && !canvas.isCropping
         }
@@ -1419,7 +1449,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     }
 
     private var canStartBatchConversion: Bool {
-        !isProcessing && batchConversionController == nil
+        !isProcessing && batchConversionController == nil && optimizer == nil
     }
 
     @objc private func batchConvert(_ sender: Any?) {
@@ -1638,7 +1668,7 @@ final class ImagePGAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
     @objc private func save(_ sender: Any?) { _ = saveCurrent() }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        if menuItem.action == #selector(batchConvert(_:)) { return canStartBatchConversion && window.attachedSheet == nil }
+        if menuItem.action == #selector(batchConvert(_:)) || menuItem.action == #selector(optimizeImages(_:)) { return canStartBatchConversion && window.attachedSheet == nil }
         if menuItem.action == #selector(toggleCrop(_:)) {
             menuItem.state = canvas.isCropping ? .on : .off
             return image != nil && !isProcessing

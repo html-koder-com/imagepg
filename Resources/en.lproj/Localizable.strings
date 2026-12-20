@@ -210,3 +210,33 @@
 "The output folder could not be prepared." = "The output folder could not be prepared.";
 "Show in Finder" = "Show in Finder";
 "Close" = "Close";
+
+/* TinyPNG */
+"API key" = "API key";
+"Check your TinyPNG API key." = "Check your TinyPNG API key.";
+"Choose files…" = "Choose files…";
+"Clear selection" = "Clear selection";
+"Drop images here" = "Drop images here";
+"File changed during optimization" = "File changed during optimization";
+"Forget key" = "Forget key";
+"Get API key" = "Get API key";
+"Import from tinypngapp…" = "Import from tinypngapp…";
+"Invalid or unsupported image." = "Invalid or unsupported image.";
+"Invalid response from TinyPNG." = "Invalid response from TinyPNG.";
+"Keychain is unavailable." = "Keychain is unavailable.";
+"No size reduction" = "No size reduction";
+"Optimization canceled." = "Optimization canceled.";
+"Optimize (%d)" = "Optimize (%d)";
+"Optimize with TinyPNG…" = "Optimize with TinyPNG…";
+"Optimized: %d" = "Optimized: %d";
+"Optimizing… %d of %d" = "Optimizing… %d of %d";
+"Replace originals (%d)?" = "Replace originals (%d)?";
+"Replace originals" = "Replace originals";
+"Save your edits before optimizing this image." = "Save your edits before optimizing this image.";
+"Select the Settings file from tinypngapp." = "Select the Settings file from tinypngapp.";
+"Selected: %d" = "Selected: %d";
+"Space saved: %@" = "Space saved: %@";
+"TinyPNG API key" = "TinyPNG API key";
+"TinyPNG error (HTTP %d)." = "TinyPNG error (HTTP %d).";
+"TinyPNG limit reached. Try again later or check your plan." = "TinyPNG limit reached. Try again later or check your plan.";
+"TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain." = "TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain.";

@@ -210,3 +210,33 @@
 "The output folder could not be prepared." = "Impossible de préparer le dossier de sortie.";
 "Show in Finder" = "Afficher dans le Finder";
 "Close" = "Fermer";
+
+/* TinyPNG */
+"API key" = "Clé API";
+"Check your TinyPNG API key." = "Vérifiez votre clé API TinyPNG.";
+"Choose files…" = "Choisir des fichiers…";
+"Clear selection" = "Effacer la sélection";
+"Drop images here" = "Déposez vos images ici";
+"File changed during optimization" = "Fichier modifié pendant l’optimisation";
+"Forget key" = "Oublier la clé";
+"Get API key" = "Obtenir une clé";
+"Import from tinypngapp…" = "Importer depuis tinypngapp…";
+"Invalid or unsupported image." = "Image invalide ou non prise en charge.";
+"Invalid response from TinyPNG." = "Réponse de TinyPNG non valide.";
+"Keychain is unavailable." = "Trousseau indisponible.";
+"No size reduction" = "Aucun gain de place";
+"Optimization canceled." = "Optimisation annulée.";
+"Optimize (%d)" = "Optimiser (%d)";
+"Optimize with TinyPNG…" = "Optimiser avec TinyPNG…";
+"Optimized: %d" = "Optimisées : %d";
+"Optimizing… %d of %d" = "Optimisation… %d sur %d";
+"Replace originals (%d)?" = "Remplacer les originaux (%d) ?";
+"Replace originals" = "Remplacer les originaux";
+"Save your edits before optimizing this image." = "Enregistrez vos modifications avant d’optimiser cette image.";
+"Select the Settings file from tinypngapp." = "Choisissez le fichier Settings de tinypngapp.";
+"Selected: %d" = "Sélection : %d";
+"Space saved: %@" = "Espace gagné : %@";
+"TinyPNG API key" = "Clé API TinyPNG";
+"TinyPNG error (HTTP %d)." = "Erreur TinyPNG (HTTP %d).";
+"TinyPNG limit reached. Try again later or check your plan." = "Limite TinyPNG atteinte. Réessayez plus tard ou vérifiez votre forfait.";
+"TinyPNG receives the selected files. Smaller results replace originals without backups. The verified API key is saved in Keychain." = "Les fichiers sont envoyés à TinyPNG. Les résultats plus petits remplacent les originaux sans sauvegarde. La clé API vérifiée est conservée dans le trousseau.";
